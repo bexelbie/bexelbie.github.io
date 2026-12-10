@@ -312,6 +312,7 @@ books:
     url: "https://openlibrary.org/works/OL15992072W"
     cover: "https://covers.openlibrary.org/b/id/7889800-M.jpg"
     started: 2026-07-01
+    paused: 2026-08-01
 
   - title: "The Father-Thing"
     id: book-31
@@ -340,6 +341,7 @@ books:
     url: "https://openlibrary.org/works/OL19670476W"
     cover: "https://covers.openlibrary.org/b/olid/OL28313284M-M.jpg"
     started: 2026-07-21
+    paused: 2026-07-21
 
   - title: "The Third Coincidence"
     id: book-34
@@ -349,3 +351,36 @@ books:
     finished: 2026-07-23
     comment: |
       An easy read thriller about a lone wolf assassin taking on the US Government. It reminds me of simpler days when we could still pretend things were OK. Pretty standard stuff, including the *twist* where the *cop* is unknowingly playing chess by mail with the *bad guy*. If you're looking for something to read on a plane/train/beach - this is for you.
+
+  - title: "Redliners"
+    id: book-35
+    url: "https://openlibrary.org/works/OL1000179W"
+    cover: "https://covers.openlibrary.org/b/olid/OL980045M-M.jpg"
+    started: 2026-12-04
+    finished: 2026-12-07
+    comment: |
+      It's an engaging read and the world building is really well done. The idea of a quasi-sentient forest as the enemy, with all that entails, is quite interesting.
+
+      However, the book is full of war tropes, apparently heavily influenced by the author's service in Vietnam. The entire premise seems to be more of a social statement on the reintegration, or failure of reintegration, of Vietnam veterans into American society than an interesting science fiction novel. There is nothing wrong with a social story, it just wasn't what I expected.
+
+  - title: "The Tank Lords"
+    id: book-36
+    url: "https://openlibrary.org/works/OL1000193W"
+    cover: "https://covers.openlibrary.org/b/olid/OL7667341M-M.jpg"
+    started: 2026-12-07
+    comment: |
+      I started this the day I finished Redliners. I happened to have another book by the same author. It's almost an over-the-top, war-trope space opera, although so far it's contained on a single planet.
+
+      It may be my familiarity with war films and war tropes, or it may be that I just finished another book by the same author. I'll finish it, but it doesn't encourage me to read more by David Drake. I've now read two books that seem to repeat the same schlocky tropes and memes.
+
+      I'm not trying to denigrate the author's entire body of work. Maybe my sample size of two was poorly chosen by accident. There's a mildly compelling storyline, but it seems mostly to be an excuse to string together archetypes in predictable ways.
+
+  - title: "The Castle"
+    id: book-37
+    url: "https://openlibrary.org/works/OL498434W"
+    cover: "https://covers.openlibrary.org/b/olid/OL7461641M-M.jpg"
+    started: 2026-08-09
+    abandoned: true
+    finished: 2026-09-15
+    comment: |
+      This was a read I challenged myself to, and it became tiring and didn't seem to go anywhere. I struggled with deep literary analysis in high school and college and I guess that hasn't gone away. I did make it through about 83% though :D.
