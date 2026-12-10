@@ -12,8 +12,10 @@ workflows are project-local skills (see Skills below).
 
 ## Build & Run
 
-- **Environment:** Ruby 3.4 required.
-- **Install:** `bundle install`
+- **Environment:** Ruby version is pinned in `.ruby-version` (Ruby 3.4).
+- **Install:** `bundle install`; commit `Gemfile.lock` so local and Linux builds use the same dependency versions.
+- **Dependency updates:** Use targeted `bundle update --conservative` commands, retaining the macOS and Linux platforms in the lockfile. Weekly Dependabot updates target `preview`.
+- **Verify:** `BUNDLE_FROZEN=true bundle install`, `bundle exec bundler-audit check --update`, and `JEKYLL_ENV=production bundle exec jekyll build`. The site workflow runs the audit and production build with a frozen lockfile.
 - **Serve:** `bundle exec jekyll serve` (or `chruby 3.4; bundle exec jekyll serve`).
 - **Structure:** Standard Jekyll + Remote Theme (`bexelbie/minimal-mistakes@bex-master`). `_layouts/` and `_sass/` are generally absent unless locally overriding.
 

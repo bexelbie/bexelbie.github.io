@@ -3,6 +3,5 @@ _site
 .sass-cache
 .jekyll-metadata
 .bundle
-Gemfile.lock
 .DS_Store
 .worktrees

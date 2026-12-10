@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    target-branch: preview
+    schedule:
+      interval: weekly
+    groups:
+      ruby-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
