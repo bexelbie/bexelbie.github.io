@@ -4,6 +4,8 @@ ruby file: ".ruby-version"
 gem "jekyll"
 gem "csv" # no longer in base ruby
 gem "faraday-retry"
+# Cloudflare excludes development gems during install, but not during the build.
+gem "bundler-audit", require: false
 group :jekyll_plugins do
   gem "jekyll-remote-theme"
   gem "jekyll-paginate"
@@ -13,8 +15,4 @@ group :jekyll_plugins do
   gem "jemoji"
   gem "jekyll-include-cache"
   gem "jekyll-redirect-from"
-end
-
-group :development do
-  gem "bundler-audit", require: false
 end

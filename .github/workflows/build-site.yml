@@ -24,5 +24,10 @@ jobs:
       - name: Audit dependencies
         run: bundle exec bundler-audit check --update
 
-      - name: Build site
-        run: bundle exec jekyll build --trace
+      - name: Build with Cloudflare install settings
+        env:
+          BUNDLE_IGNORE_CONFIG: "true"
+          BUNDLE_PATH: ${{ runner.temp }}/cloudflare-bundle
+        run: |
+          BUNDLE_WITHOUT="development test" bundle install
+          bundle exec jekyll build --trace

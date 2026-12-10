@@ -16,6 +16,7 @@ workflows are project-local skills (see Skills below).
 - **Install:** `bundle install`; commit `Gemfile.lock` so local and Linux builds use the same dependency versions.
 - **Dependency updates:** Use targeted `bundle update --conservative` commands, retaining the macOS and Linux platforms in the lockfile. Weekly Dependabot updates target `preview`.
 - **Verify:** `BUNDLE_FROZEN=true bundle install`, `bundle exec bundler-audit check --update`, and `JEKYLL_ENV=production bundle exec jekyll build`. The site workflow runs the audit and production build with a frozen lockfile.
+- **Cloudflare:** Its installer excludes development/test gems, but its build command does not. Keep build dependencies in the default/plugin groups. CI tests this split with a separate bundle directory so cached development gems cannot mask missing dependencies.
 - **Serve:** `bundle exec jekyll serve` (or `chruby 3.4; bundle exec jekyll serve`).
 - **Structure:** Standard Jekyll + Remote Theme (`bexelbie/minimal-mistakes@bex-master`). `_layouts/` and `_sass/` are generally absent unless locally overriding.
 
