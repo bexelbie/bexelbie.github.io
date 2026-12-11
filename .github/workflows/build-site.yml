@@ -24,6 +24,9 @@ jobs:
       - name: Audit dependencies
         run: bundle exec bundler-audit check --update
 
+      - name: Test rendering comparison tooling
+        run: python3 -m unittest discover -s _tools -p 'test_*.py'
+
       - name: Build with Cloudflare install settings
         env:
           BUNDLE_IGNORE_CONFIG: "true"
@@ -31,3 +34,81 @@ jobs:
         run: |
           BUNDLE_WITHOUT="development test" bundle install
           bundle exec jekyll build --trace
+
+  render-comparison:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_FROZEN: "true"
+      BUNDLE_IGNORE_CONFIG: "true"
+      JEKYLL_ENV: production
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: base
+
+      - name: Test comparison tooling
+        run: python3 -m unittest discover -s base/_tools -p 'test_*.py'
+
+      - name: Pin shared build inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 base/_tools/render_comparison.py prepare \
+            --base base --head head --output "$RUNNER_TEMP/render-inputs"
+
+      - name: Build base with its locked dependencies
+        id: base
+        working-directory: base
+        env:
+          BUNDLE_PATH: ${{ runner.temp }}/base-bundle
+        run: |
+          BUNDLE_WITHOUT="development test" bundle install
+          bundle exec jekyll build --trace \
+            --config "_config.yml,$RUNNER_TEMP/render-inputs/settings.yml" \
+            --destination "$RUNNER_TEMP/base-site"
+
+      - name: Build proposed revision with its locked dependencies
+        id: head
+        working-directory: head
+        env:
+          BUNDLE_PATH: ${{ runner.temp }}/head-bundle
+        run: |
+          BUNDLE_WITHOUT="development test" bundle install
+          bundle exec jekyll build --trace \
+            --config "_config.yml,$RUNNER_TEMP/render-inputs/settings.yml" \
+            --destination "$RUNNER_TEMP/head-site"
+
+      - name: Compare all generated files
+        if: always()
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BUILD_STATUS: ${{ steps.base.outcome }}/${{ steps.head.outcome }}
+        run: |
+          python3 base/_tools/render_comparison.py compare \
+            --base "$RUNNER_TEMP/base-site" --head "$RUNNER_TEMP/head-site" \
+            --base-source "$GITHUB_WORKSPACE/base" --head-source "$GITHUB_WORKSPACE/head" \
+            --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --build-status "$BUILD_STATUS" \
+            --inputs "$RUNNER_TEMP/render-inputs" --output "$RUNNER_TEMP/render-comparison"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: render-comparison-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/render-comparison/
+          if-no-files-found: error
+          retention-days: 30
