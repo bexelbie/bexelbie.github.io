@@ -24,7 +24,7 @@ workflows are project-local skills (see Skills below).
 
 ## File Conventions
 
-- **Posts:** `_posts/YYYY-MM-DD-slug.md`
+- **Posts:** `_posts/YYYY/YYYY-MM-DD-slug.md` — always in the year subdirectory, never directly in `_posts/`. The subdirectory doesn't affect the URL (permalinks are date-based), so it's filing only.
 - **Drafts / scratch:** `_working-notes/` — a real dir, git-ignored (`.gitignore`) and Jekyll-excluded (leading underscore keeps it out of `_site`). Do not commit. When promoting a draft to a post, move it with `mv` from the repository root and then `git add` the new file; `git mv` from inside `_working-notes/` will fail because the source is ignored.
 - **Talks:** `talks/YYYY/slug/index.md`
 - **Projects:** `projects/index.md`

@@ -368,12 +368,13 @@ books:
     url: "https://openlibrary.org/works/OL1000193W"
     cover: "https://covers.openlibrary.org/b/olid/OL7667341M-M.jpg"
     started: 2026-12-07
+    finished: 2026-12-11
     comment: |
-      I started this the day I finished Redliners. I happened to have another book by the same author. It's almost an over-the-top, war-trope space opera, although so far it's contained on a single planet.
+      I started this the day I finished Redliners. I happened to have another book by the same author. It's almost an over-the-top, war-trope space opera. The book is really a novel with a few short stories in the same universe attached.  It ends with a detailed piece on the military units and technologies as part of the worldbuilding background and an afterword about the author's time in Viet Nam and how this has impacted their work.
 
-      It may be my familiarity with war films and war tropes, or it may be that I just finished another book by the same author. I'll finish it, but it doesn't encourage me to read more by David Drake. I've now read two books that seem to repeat the same schlocky tropes and memes.
+      It may be my familiarity with war films and war tropes, or it may be that I just finished another book by the same author. Either way, it doesn't encourage me to read more by David Drake. I've now read two books that seem to repeat the same schlocky tropes and memes.
 
-      I'm not trying to denigrate the author's entire body of work. Maybe my sample size of two was poorly chosen by accident. There's a mildly compelling storyline, but it seems mostly to be an excuse to string together archetypes in predictable ways.
+      I'm not trying to denigrate the author's entire body of work. There is a mildly compelling storyline and premise here, but it mostly seems to be an excuse to string together archetypes in predictable ways.
 
   - title: "The Castle"
     id: book-37
@@ -384,3 +385,38 @@ books:
     finished: 2026-09-15
     comment: |
       This was a read I challenged myself to, and it became tiring and didn't seem to go anywhere. I struggled with deep literary analysis in high school and college and I guess that hasn't gone away. I did make it through about 83% though :D.
+
+  - title: "The Course of Empire"
+    id: book-38
+    url: "https://openlibrary.org/works/OL15075494W"
+    cover: "https://covers.openlibrary.org/b/olid/OL3676471M-M.jpg"
+    started: 2026-12-11
+    finished: 2026-12-17
+    comment: |
+      This book really presents aliens as something other than "humans in a different skin." That seems to often be poorly done in science fiction because the very nature of making something alien can make it hard to write about. Here, the defining alien characteristic is a specific kind of time sensitivity. It is genuinely hard to process for me, as a human, and in the book we learn about it via what the humans observe the aliens doing and occasionally when they try to discuss it.  Both sides know they don't fully understand each other's perspective.
+
+  - title: "Time Traders"
+    id: book-39
+    url: "https://openlibrary.org/works/OL473477W"
+    cover: "https://covers.openlibrary.org/b/olid/OL6792854M-M.jpg"
+    started: 2026-12-17
+    finished: 2026-12-23
+    comment: |
+      A time travel book, but with a twist: you go into the past to get advanced technology for the future ... and it isn't a post-apocalyptic setting. I feel like the editing was a bit sloppy, but that doesn't stop the story from being interesting.  That said, there are a few plot holes that are hard to look past, including what felt like a missing chapter.  Another oddity was that this novel is actually more like two novellas in one book, with the second story giving us a new lead character and a bunch of inside-baseball references to those characters that carried forward.
+
+      There are more books in the series and they seem like good "beach reads."
+
+  - title: "Star Soldiers"
+    id: book-40
+    url: "https://openlibrary.org/works/OL473312W"
+    cover: "https://covers.openlibrary.org/b/olid/OL3943966M-M.jpg"
+    started: 2026-12-23
+    finished: 2026-12-30
+    comment: |
+      Time Traders was interesting enough to cause me to read the other book I have by this author.  It too features two novellas in the same book, but this time there is no character crossover.  Instead we are given a primer on the manner in which humans became a space-going race and what turns out to be the beginning of the end of an empire.  The second novella takes us to the final death throes of the empire with a lot of implied history in the middle. The ending is a bit overdone. However, it is setting up an almost allegorical story. We see three ways societies might respond as one empire collapses, before another presumably rises to take its place.
+
+  - title: "The Last Praetorian"
+    id: book-41
+    url: "https://openlibrary.org/works/OL22159909W"
+    cover: "https://covers.openlibrary.org/b/olid/OL30194058M-M.jpg"
+    started: 2026-12-30
