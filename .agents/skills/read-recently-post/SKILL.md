@@ -22,7 +22,7 @@ installed.)
 
 After `gen-read-recently` completes:
 
-1. Detect the most recent published "recently-read" / "things I read" post in `_posts/` by scanning for files matching the pattern (title or metadata will indicate it's a reading-notes post). Extract its publication date.
+1. Detect the most recent published "recently-read" / "things I read" post in `_posts/` (recursively, including the `_posts/YYYY/` subdirectories) by scanning for files matching the pattern (title or metadata will indicate it's a reading-notes post). Extract its publication date.
 2. Ensure books bex wants to include have entries in `_data/reading.yml`. If an entry is missing, collect the necessary details and add it with a new stable `book-N` ID. Store all book reactions in that entry's `comment` field, not in the post. Update an existing entry rather than creating a duplicate.
 3. Parse `_data/reading.yml` and find all books with a `finished` date >= the last post's date. Use their comments to help curate the selection, but do not copy the comments into the post.
 4. Append a `## Books` section at the end of the generated draft (after Instapaper items). Include only the intro below and the selected book covers. Do not add per-book headings, reactions, or quotations; those belong on the reading page through `_data/reading.yml`.
@@ -59,6 +59,6 @@ The generator gives you scaffolding, not a publishable post. The draft now inclu
 1. Edit by hand: write the excerpt, tighten the generated title/date range if awkward (the template consumes the generator's `title`, but normalize it before publishing), group items into sections only where the grouping helps, trim weak article entries and extra highlights, curate the book-cover selection, and add the disclaimer once near the top if it applies. The title's date range should start the day *after* the previous post's end date (so the ranges don't overlap) — e.g. if the last post ended 29 Apr, this one starts 30 Apr.
 2. Curate both Instapaper and book entries together — they're all candidates and should earn their place by the curation rules above.
 3. Once the draft is captured and the post work is done, remind bex to run `move-read-recently` manually — it moves the processed Instapaper items out of the source folder.
-4. Promote to a real post: move it from the repo root with `mv` into `_posts/`. Do not `git mv` from inside `_working-notes/`; that source is git-ignored.
+4. Promote to a real post: move it from the repo root with `mv` into `_posts/YYYY/` (the post's year subdirectory, not `_posts/` itself). Do not `git mv` from inside `_working-notes/`; that source is git-ignored.
 
 Apply the `blog-publication` skill for final front matter and verification.
